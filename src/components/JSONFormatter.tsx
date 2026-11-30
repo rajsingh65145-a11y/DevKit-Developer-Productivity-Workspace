@@ -1,6 +1,9 @@
 import { useState } from "react";
 
 const JSONFormatter = () => {
+
+
+    const [copied,setCopied]=useState<boolean>(false);
   // User ka input store karega
   const [input, setInput] = useState<string>("");  // usestate bana diye input ko store karega
 
@@ -12,6 +15,20 @@ const JSONFormatter = () => {
 
   // JSON formatting function
   const handleFormat = () => {
+
+         if(input.trim() === "") {
+      setError("Please enter some JSON data.");
+      setOutput("");
+      return;
+    }
+
+
+    
+
+
+    
+
+
     try {
       // Step 1: Input ko valid JSON mein convert karo
       const parsedData = JSON.parse(input);    // input me jo bhi data hai usko json mein convert karega
@@ -34,6 +51,26 @@ const JSONFormatter = () => {
     }
   };
 
+
+ const handleCopy = async () => {
+  try {
+    await navigator.clipboard.writeText(output);
+
+    setCopied(true);
+  } catch (err) {
+    setError("Failed to copy JSON.");
+  
+  
+  }
+ };
+
+  const handleClear = () => {
+    setInput("");
+    setOutput("");
+    setError("");
+    setCopied(false);
+  }
+
   return (
     <div>
       <h2>JSON Formatter</h2>
@@ -41,7 +78,11 @@ const JSONFormatter = () => {
       {/* Input section */}   
       <textarea
         value={input}
-        onChange={(e) => setInput(e.target.value)}
+        onChange={(e) =>{
+
+        setInput(e.target.value)
+        setCopied(false);
+      }}
         placeholder='Enter JSON here...'    
         rows={8}
       />
@@ -58,11 +99,24 @@ const JSONFormatter = () => {
 
       {/* Formatted output */}
       {output && (
-        <div>
-          <h3>Formatted JSON</h3>
-          <pre>{output}</pre> {/* output me jo bhi data hai usko output me store karega */}
-        </div>
-      )}
+  <div>
+    <h3>Formatted JSON</h3>
+
+    <pre>{output}</pre>
+
+    <button onClick={handleCopy}>
+      Copy JSON
+    </button>
+
+    
+    {copied && <p>Copied successfully!</p>}
+  </div>
+)}
+<button onClick={handleClear}>
+      Clear
+
+    </button>
+
     </div>
   );
 };
