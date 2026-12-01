@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Base64Tool from "./Base64Tool";
 
 const JSONFormatter = () => {
 
@@ -41,7 +42,7 @@ const JSONFormatter = () => {
 
       // Step 4: Purana error clear karo
       setError("");  // error ko clear karega
-
+      setCopied(false);
     } catch (err) {
       // Invalid JSON hone par error show karo
       setError("Invalid JSON! Please enter valid JSON data.");  // agar error aaya to error return kar do ki invalid hai
@@ -72,6 +73,7 @@ const JSONFormatter = () => {
   }
 
   return (
+   <>
     <div>
       <h2>JSON Formatter</h2>
 
@@ -90,7 +92,12 @@ const JSONFormatter = () => {
       <br />
 
       {/* Format button */}
-      <button onClick={handleFormat}>
+{/* disable button when input is empty */} 
+
+      <button 
+      
+      disabled={input.trim() === ""}
+      onClick={handleFormat}>
         Format JSON
       </button>     {/* jaise hi button click karega to handleFormat function call hoga */}
 
@@ -118,6 +125,12 @@ const JSONFormatter = () => {
     </button>
 
     </div>
+
+
+
+    <Base64Tool />
+   
+   </>
   );
 };
 
