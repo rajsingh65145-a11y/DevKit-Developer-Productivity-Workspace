@@ -56,7 +56,8 @@ const handleDecode = () => {
     setError("Invalid Base64 input.");
     setOutput("");
   } */
- const binary = atob(input);  //Base64 ko binary string mein convert karega.
+ try{
+  const binary = atob(input);  //Base64 ko binary string mein convert karega.
 
 const bytes = Uint8Array.from(binary, (char) =>  //Uint8Array.from() → Binary string ko bytes mein convert karega.
   char.charCodeAt(0) // position show karega aur charCodeAt() → har character ka Unicode value return karega.
@@ -67,6 +68,12 @@ const decodedText = decoder.decode(bytes);//UTF-8 bytes ko original text mein co
 
 setOutput(decodedText);
 setError("");
+ }
+
+catch{
+  setError("Invalid Base64 input.")
+setOutput("")
+}
 };
 
 const handleClear = () => {
@@ -85,23 +92,28 @@ const handleClear = () => {
         onChange={(e) => setInput(e.target.value)}
       ></textarea>
 
-
-      <button onClick={handleEncode}>Encode to Base64</button> {/* button click hone par handleEncode function call hoga */}
+{/* agar input khali hai to truw hoga aur wo button disable */}
+      <button  disabled={!input.trim()} onClick={handleEncode}>Encode to Base64</button> {/* button click hone par handleEncode function call hoga */}
 
       {error && <p>{error}</p>}  {/* agar error aaya to error show karega like try aur catch mein */}
       {output && (
         <div>
-            <h3>Encoded Output</h3>
+            <h3> Output</h3>
             <pre>{output}</pre>
         </div>
       )}
     </div>
+ 
 
-
-<button onClick={handleDecode}>Decode from Base64</button> {/* button click hone par handleDecode function call hoga */}
+<button  disabled={!input.trim()} onClick={handleDecode}>Decode from Base64</button> {/* button click hone par handleDecode function call hoga */}
     
     
-    <button onClick={handleClear}>Clear</button>
+   <button
+  disabled={!input && !output && !error}
+  onClick={handleClear}
+>
+  Clear
+</button>
     
     
     </>
