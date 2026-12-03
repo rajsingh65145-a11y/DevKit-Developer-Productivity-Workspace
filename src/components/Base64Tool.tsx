@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 
-
+import "./Base64Tool.css";
 
 
 
@@ -84,40 +84,70 @@ const handleClear = () => {
 
 
 
-  return (
-    <>
-    <div>
+ return (
+  <div className="base64-container">
+
+    <h2 className="base64-title">Base64 Encoder / Decoder</h2>
+
+    <div className="base64-card">
+
+      <label className="base64-label">Enter Your Text</label>
+
       <textarea
+        className="base64-input"
         value={input}
         onChange={(e) => setInput(e.target.value)}
-      ></textarea>
+        placeholder="Enter text here..."
+      />
 
-{/* agar input khali hai to truw hoga aur wo button disable */}
-      <button  disabled={!input.trim()} onClick={handleEncode}>Encode to Base64</button> {/* button click hone par handleEncode function call hoga */}
+      <div className="base64-buttons">
+        <button
+          disabled={!input.trim()}
+          onClick={handleEncode}
+          className="encode-btn"
+        >
+          Encode
+        </button>
 
-      {error && <p>{error}</p>}  {/* agar error aaya to error show karega like try aur catch mein */}
+        <button
+          disabled={!input.trim()}
+          onClick={handleDecode}
+          className="decode-btn"
+        >
+          Decode
+        </button>
+
+        <button
+          disabled={!input && !output && !error}
+          onClick={handleClear}
+          className="clear-btn"
+        >
+          Clear
+        </button>
+      </div>
+
+      {error && <p className="base64-error">{error}</p>}
+
       {output && (
-        <div>
-            <h3> Output</h3>
-            <pre>{output}</pre>
+        <div className="base64-output">
+          <h3>Output</h3>
+          <pre>{output}</pre>
         </div>
       )}
+
     </div>
+  </div>
+);
+
+{/* agar input khali hai to truw hoga aur wo button disable */}
+
+        {/* agar error aaya to error show karega like try aur catch mein */}
+      
  
 
-<button  disabled={!input.trim()} onClick={handleDecode}>Decode from Base64</button> {/* button click hone par handleDecode function call hoga */}
+
     
-    
-   <button
-  disabled={!input && !output && !error}
-  onClick={handleClear}
->
-  Clear
-</button>
-    
-    
-    </>
-  )
+   
 }
 
 

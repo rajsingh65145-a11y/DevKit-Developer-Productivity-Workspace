@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import ToolCard from "./components/ToolCard";
 import "./App.css";
+import TextAnalyzer from "./components/TextAnalyzer";
 
 import JSONFormatter from "./components/JSONFormatter";
 
@@ -25,6 +26,7 @@ const App = () => {
 </div>
 <div>
   <JSONFormatter />
+  <TextAnalyzer/>
 </div>
     </>
   );
