@@ -2,10 +2,11 @@ import Header from "./components/Header";
 import ToolCard from "./components/ToolCard";
 import "./App.css";
 import TextAnalyzer from "./components/TextAnalyzer";
-
+import RegexTester from "./components/RegexTester";
 import JSONFormatter from "./components/JSONFormatter";
 
 import { tools } from "./data/tools"
+
 const App = () => {
   return (
     <>
@@ -27,6 +28,7 @@ const App = () => {
 <div>
   <JSONFormatter />
   <TextAnalyzer/>
+  <RegexTester/>
 </div>
     </>
   );
