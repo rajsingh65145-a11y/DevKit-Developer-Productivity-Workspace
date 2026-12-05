@@ -1,0 +1,156 @@
+.regex-container {
+  width: 100%;
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.regex-container h2 {
+  margin: 0 0 22px;
+  font-size: 26px;
+  color: #111827;
+}
+
+.regex-container input,
+.regex-container textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 16px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1f2937;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.regex-container input:focus,
+.regex-container textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.regex-container textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.regex-container button {
+  padding: 12px 24px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.regex-container button:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+.matches {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f5f3ff;
+  border: 1px solid #e9e5ff;
+  border-radius: 12px;
+}
+
+.matches h3 {
+  margin: 0 0 15px;
+  color: #4f46e5;
+  font-size: 17px;
+}
+
+.matches p {
+  margin: 8px 0;
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.regex-container .error {
+  margin-top: 15px;
+  padding: 12px;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .regex-container {
+    margin: 25px auto;
+    padding: 22px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .regex-container {
+    margin: 20px auto;
+    padding: 18px;
+  }
+
+  .regex-container h2 {
+    font-size: 22px;
+  }
+
+  .regex-container textarea {
+    min-height: 130px;
+  }
+
+  .regex-container button {
+    width: 100%;
+  }
+
+
+}
+
+/* Fix highlighted text visibility */
+.highlighted-text {
+  color: #1f2937;
+}
+
+/* Highlight heading */
+.highlighted-text h3 {
+  color: #4f46e5;
+}
+
+/* Normal text */
+.highlighted-text span {
+  color: #1f2937;
+}
+
+/* Matched text */
+.highlighted-text mark {
+  background: #fde68a;
+  color: #92400e;
+}
+
+/* Total matches */
+.matches h3 {
+  color: #4f46e5;
+}
+
+/* Match results */
+.matches p {
+  color: #1f2937;
+}

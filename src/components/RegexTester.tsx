@@ -5,20 +5,34 @@ const RegexTester = () => {
   const [pattern, setPattern] = useState<string>("");
   const [testText, setTestText] = useState<string>("");
 
-const regex = new RegExp(pattern, "gi");
+  // Store error message
+  const [err, setError] = useState<string>("");
+
+  // Store matching results
+  const [matches, setMatches] = useState<string[]>([]);
 
 
-  const matches = testText.match(regex)||[]; 
+  // Handle Regex matching
+  const [parts, setParts] = useState<string[]>([]);
 
+const handleTest = () => {
+  try {
+    const regex = new RegExp(`(${pattern})`, "gi");
 
-console.log("Matches:", matches);
+    const result = testText.match(new RegExp(pattern, "gi")) || [];
 
-console.log(matches.length);
-// Log the matches to the console for debugging
+    // Split text while preserving matched words
+    const splitParts = testText.split(regex);
 
-
-  // Create a RegExp object from the pattern and test it against the testText
-
+    setMatches(result);
+    setParts(splitParts);
+    setError("");
+  } catch (error) {
+    setError("Invalid regex pattern.");
+    setMatches([]);
+    setParts([]);
+  }
+};
   return (
     <div className="regex-container">
       <h2>Regex Tester</h2>
@@ -37,6 +51,38 @@ console.log(matches.length);
         onChange={(e) => setTestText(e.target.value)}
         placeholder="Enter text to test..."
       />
+
+      {/* Test Button */}
+      <button onClick={handleTest}>Test Regex</button>
+
+      {/* Error Message */}
+      {err && <p className="error">{err}</p>}
+
+      {/* Display Matches */}
+      <div className="matches">
+        <h3>Total Matches: {matches.length}</h3>
+
+        {matches.map((match, index) => (
+          <p key={index}>{match}</p>
+        ))}
+
+        {!err && matches.length === 0 && (
+          <p>No matches found.</p>
+        )}
+      </div>
+
+      {/* Display Split Parts */}
+      <div className="highlighted-text">
+  <h3>Highlighted Text</h3>
+
+  {parts.map((part, index) =>
+    index % 2 === 1 ? (
+      <mark key={index}>{part}</mark>
+    ) : (
+      <span key={index}>{part}</span>
+    )
+  )}
+</div>
     </div>
   );
 };
