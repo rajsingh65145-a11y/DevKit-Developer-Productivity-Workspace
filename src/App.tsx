@@ -4,7 +4,7 @@ import "./App.css";
 import TextAnalyzer from "./components/TextAnalyzer";
 import RegexTester from "./components/RegexTester";
 import JSONFormatter from "./components/JSONFormatter";
-
+import CodeSnippetsManager from "./components/CodeSnippetsManager/CodeSnippetsManager";
 import { tools } from "./data/tools"
 
 const App = () => {
@@ -29,6 +29,7 @@ const App = () => {
   <JSONFormatter />
   <TextAnalyzer/>
   <RegexTester/>
+  <CodeSnippetsManager />
 </div>
     </>
   );
