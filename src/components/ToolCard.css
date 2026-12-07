@@ -1,31 +1,37 @@
 .tool-card {
   min-width: 0;
-  background: #171717;
-  border: 1px solid #2d2d2d;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 24px;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .tool-card:hover {
-  transform: translateY(-5px);
-  border-color: #6366f1;
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.15);
 }
 
 .tool-card p:first-child {
-  font-size: 18px;
+  font-size: 1.075rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
 }
 
 .tool-card p:nth-child(2) {
-  color: #a3a3a3;
-  font-size: 14px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 
 .tool-card p:last-child {
-  font-size: 26px;
+  font-size: 1.6rem;
+  margin-top: 4px;
 }
 
 @media (max-width: 600px) {
@@ -34,6 +40,6 @@
   }
 
   .tool-card p:first-child {
-    font-size: 17px;
+    font-size: 1rem;
   }
 }

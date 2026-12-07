@@ -9,35 +9,27 @@ interface Snippet {
 }
 
 const CodeSnippetsManager = () => {
-    const [snippet, setSnippet] = useState<Snippet[]>([]);
+    const [snippet, setSnippet] = useState<Snippet[]>(() => {
+        try {
+            const stored = localStorage.getItem("snippets");
+            return stored ? JSON.parse(stored) : [];
+        } catch (error) {
+            console.error("Snippets load nahi ho paye:", error);
+            return [];
+        }
+    });
     const [title, setTitle] = useState<string>("");
     const [language, setLanguage] = useState<string>("javascript");
     const [code, setCode] = useState<string>("");
     const [edit, setEdit] = useState<number | null>(null);
-    const [isLoaded, setIsLoaded] = useState<boolean>(false);
     const [search, setSearch] = useState<string>("");
     const [filterLanguage, setFilterLanguage] = useState<string>("all");
     const [copiedId, setCopiedId] = useState<number | null>(null);
 
-    // Load snippets from LocalStorage
-    useEffect(() => {
-        try {
-            const stored = localStorage.getItem("snippets");
-            setSnippet(stored ? JSON.parse(stored) : []);
-        } catch (error) {
-            console.error("Snippets load nahi ho paye:", error);
-            setSnippet([]);
-        } finally {
-            setIsLoaded(true);
-        }
-    }, []);
-
     // Save snippets to LocalStorage
     useEffect(() => {
-        if (isLoaded) {
-            localStorage.setItem("snippets", JSON.stringify(snippet));
-        }
-    }, [snippet, isLoaded]);
+        localStorage.setItem("snippets", JSON.stringify(snippet));
+    }, [snippet]);
 
     // Reset form
     const resetForm = () => {

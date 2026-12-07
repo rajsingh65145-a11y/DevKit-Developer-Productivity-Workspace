@@ -27,7 +27,7 @@ const handleTest = () => {
     setMatches(result);
     setParts(splitParts);
     setError("");
-  } catch (error) {
+  } catch {
     setError("Invalid regex pattern.");
     setMatches([]);
     setParts([]);

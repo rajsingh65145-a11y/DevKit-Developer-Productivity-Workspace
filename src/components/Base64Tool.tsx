@@ -85,7 +85,7 @@ const handleClear = () => {
 
 
  return (
-  <div className="base64-container">
+  <div id="base64-tool" className="base64-container">
 
     <h2 className="base64-title">Base64 Encoder / Decoder</h2>
 

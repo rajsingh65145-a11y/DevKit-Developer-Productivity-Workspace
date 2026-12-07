@@ -43,7 +43,7 @@ const JSONFormatter = () => {
       // Step 4: Purana error clear karo
       setError("");  // error ko clear karega
       setCopied(false);
-    } catch (err) {
+    } catch {
       // Invalid JSON hone par error show karo
       setError("Invalid JSON! Please enter valid JSON data.");  // agar error aaya to error return kar do ki invalid hai
 
@@ -58,7 +58,7 @@ const JSONFormatter = () => {
     await navigator.clipboard.writeText(output);
 
     setCopied(true);
-  } catch (err) {
+  } catch {
     setError("Failed to copy JSON.");
   
   
@@ -74,7 +74,7 @@ const JSONFormatter = () => {
 
   return (
    <>
-    <div>
+    <div className="json-formatter-card">
       <h2>JSON Formatter</h2>
 
       {/* Input section */}   

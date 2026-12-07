@@ -1,3 +1,5 @@
+import "./Header.css";
+
 interface HeaderProps {
   title: string;
   subtitle?: string;
@@ -5,22 +7,15 @@ interface HeaderProps {
 
 const Header = ({ title, subtitle }: HeaderProps) => {
   return (
-    <>
-    <div>
-      <h1>{title}</h1>
-
-      {subtitle && <p>{subtitle}</p>} 
-    </div>
-
-
-
-
-</>
+    <header className="hero-header">
+      <div className="hero-pill">
+        <span className="hero-dot" aria-hidden="true" />
+        All-in-One Developer Workspace
+      </div>
+      <h1 className="hero-title">{title}</h1>
+      {subtitle && <p className="hero-subtitle">{subtitle}</p>}
+    </header>
   );
-    /*Agar subtitle ki value hai, toh paragraph display hoga.
-Agar subtitle undefined hai, toh paragraph display nahi hoga. 
-// error se bachane aur optional chaining use karna padega
- */
 };
 
 export default Header;
