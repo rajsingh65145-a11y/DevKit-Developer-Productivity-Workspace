@@ -111,3 +111,131 @@ Iska workflow:
 4. match() text mein matching values search karta hai.
 5. result mein matching values store hoti hain.
 6. setMatches(result) React UI update karta hai.
+
+const regex = new RegExp((${pattern}), "gi");
+
+    const result = testText.match(new RegExp(pattern, "gi")) || [];
+ise explain karo ki ye kya hai
+Raj, ye dono lines JavaScript Regular Expressions (RegEx) ka use kar rahi hain. Inka kaam kisi text ke andar specific pattern ya word ko search karna hai.
+
+Chalo ek-ek part samajhte hain. 👇
+
+1. First Line
+const regex = new RegExp(`(${pattern})`, "gi");
+
+Isko break karte hain:
+
+A. new RegExp()
+JavaScript mein RegExp ek built-in constructor hai jo dynamically regular expression create karta hai.
+
+Example:
+
+const regex = new RegExp("hello");
+
+Ye "hello" ko search karne ke liye regex banata hai.
+
+B. ${pattern}
+Maan lo:
+
+const pattern = "hello";
+
+Template literal ke andar ${pattern} variable ki value insert karta hai.
+
+const regex = new RegExp(`(${pattern})`, "gi");
+
+Internally banega:
+
+/(hello)/gi
+
+C. (${pattern}) mein brackets kyu hain?
+Parentheses () ko Capturing Group kehte hain.
+
+Ye pattern ko ek group mein convert karte hain.
+
+Example:
+
+const regex = /(hello)/gi;
+
+Capturing groups ka use matching patterns ko separately capture karne mein hota hai.
+
+D. "gi" kya hai?
+Ye regex flags hain.
+
+Flag	Meaning
+g	Global – poore text mein search karega
+i	Case insensitive – uppercase/lowercase ignore karega
+Example:
+
+const regex = /hello/gi;
+
+const text = "Hello hello HELLO";
+
+console.log(text.match(regex));
+
+Output:
+
+["Hello", "hello", "HELLO"]
+
+2. Second Line
+const result = testText.match(new RegExp(pattern, "gi")) || [];
+
+Isko samajhte hain.
+
+A. testText.match()
+match() JavaScript ka string method hai.
+
+Ye string ke andar regex ke according matching values find karta hai.
+
+Example:
+
+const testText = "I love JavaScript and JavaScript is awesome";
+
+const result = testText.match(/JavaScript/gi);
+
+console.log(result);
+
+Output:
+
+["JavaScript", "JavaScript"]
+
+B. new RegExp(pattern, "gi")
+Maan lo:
+
+const pattern = "javascript";
+
+To:
+
+new RegExp(pattern, "gi")
+
+Equivalent hai:
+
+/javascript/gi
+
+C. || [] ka kya matlab hai?
+Ye bahut important hai.
+
+Agar match() ko koi match nahi milta, to wo null return karta hai.
+
+Example:
+
+const testText = "Hello World";
+
+const result = testText.match(/JavaScript/gi);
+
+console.log(result);
+
+Output:
+
+null
+
+Lekin agar hum likhte hain:
+
+const result = testText.match(/JavaScript/gi) || [];
+
+To output hoga:
+
+[]
+
+Reason: || OR operator hai. Agar left side falsy hai (null), to right side ki value return hoti hai.
+
+Isse humara result hamesha array rahega.

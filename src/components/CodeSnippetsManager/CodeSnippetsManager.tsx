@@ -108,7 +108,7 @@ const CodeSnippetsManager = () => {
             .includes(search.toLowerCase());
 
         const matchesLanguage =
-            filterLanguage === "all" ||
+            filterLanguage === "all" ||// all languages are shown if filter is "all"
             item.language === filterLanguage;
 
         return matchesSearch && matchesLanguage;
